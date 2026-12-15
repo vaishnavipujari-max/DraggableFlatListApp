@@ -1,45 +1,88 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+//import React from 'react';
+//import DraggableFlatListApp from './src/screens/DraggableFlatListApp';
+
+//const App = () => {
+  // return <DraggableFlatListApp />;
+//};
+
+//export default App;
+
+
+
+
+
+
+
+
+
+
+
+import React from 'react';
+
 import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+  StatusBar,
+  StyleSheet,
+} from 'react-native';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
+import TodoScreen from './src/NewScreens/Todo_Screen';
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+const App = () => {
+  console.log('App component running');
 
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
+    <GestureHandlerRootView style={styles.container}>
+       <StatusBar
+        barStyle="dark-content"
       />
-    </View>
+
+     <TodoScreen />
+
+    </GestureHandlerRootView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#F5F6FA',
   },
 });
 
 export default App;
+
+
+
+
+
+
+
+
+//import React from 'react';
+//import { StatusBar, StyleSheet } from 'react-native';
+//import { GestureHandlerRootView } from 'react-native-gesture-handler';
+
+//import ApiLogScreen from './src/NewScreens/ApiLog_Screen';
+
+//const App = () => {
+  //return (
+    //<GestureHandlerRootView style={styles.container}>
+      //<StatusBar
+        //barStyle="dark-content"
+        //backgroundColor="#F5F6FA"
+      ///>
+
+      //<ApiLogScreen />
+    //</GestureHandlerRootView>
+  //);
+//};
+
+//const styles = StyleSheet.create({
+  //container: {
+    //flex: 1,
+  //},
+//});
+
+//export default App;

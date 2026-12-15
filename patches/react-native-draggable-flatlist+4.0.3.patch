@@ -1,0 +1,27 @@
+diff --git a/node_modules/react-native-draggable-flatlist/src/components/DraggableFlatList.tsx b/node_modules/react-native-draggable-flatlist/src/components/DraggableFlatList.tsx
+index 7c88afc..3fa4608 100644
+--- a/node_modules/react-native-draggable-flatlist/src/components/DraggableFlatList.tsx
++++ b/node_modules/react-native-draggable-flatlist/src/components/DraggableFlatList.tsx
+@@ -9,8 +9,7 @@ import React, {
+ import {
+   ListRenderItem,
+   FlatListProps,
+-  LayoutChangeEvent,
+-  InteractionManager,
++  LayoutChangeEvent
+ } from "react-native";
+ import {
+   FlatList,
+@@ -119,9 +118,9 @@ function DraggableFlatListInner<T>(props: DraggableFlatListProps<T>) {
+   if (dataHasChanged) {
+     // When data changes make sure `activeKey` is nulled out in the same render pass
+     activeKey = null;
+-    InteractionManager.runAfterInteractions(() => {
+-      reset();
+-    });
++   requestAnimationFrame(() => {
++  reset();
++});
+   }
+ 
+   useEffect(() => {
